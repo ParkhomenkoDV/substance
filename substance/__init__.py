@@ -3,6 +3,6 @@ from .substance import Substance
 
 # import *
 __all__ = [
-    Hardness,
-    Substance,
+    "Hardness",
+    "Substance",
 ]

@@ -39,7 +39,7 @@ def interpolate(x_hardness: str, y_hardness: str, strategy="mean", kind: int = 1
 class Hardness:
     """Твердость"""
 
-    __slots__ = ("HB", "HRA", "HRC", "HRB", "HV", "HSD")
+    __slots__ = ("HB", "HRA", "HRB", "HRC", "HSD", "HV")
 
     HB_HRA = interpolate("HB", "HRA", kind=1)
     HB_HRC = interpolate("HB", "HRC", kind=1)

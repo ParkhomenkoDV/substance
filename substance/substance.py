@@ -1,8 +1,7 @@
 from collections.abc import Callable
 from copy import deepcopy
 from math import nan
-
-import numpy as np
+from numbers import Real
 
 
 class Substance:
@@ -18,9 +17,9 @@ class Substance:
     def __init__(
         self,
         name: str,
-        composition: dict[str, float] = None,
-        parameters: dict[str, int | float] = None,
-        functions: dict[str, Callable] = None,
+        composition: dict[str, float] | None = None,
+        parameters: dict[str, int | float] | None = None,
+        functions: dict[str, Callable] | None = None,
     ) -> None:
         """
         Инициализация вещества.
@@ -75,7 +74,7 @@ class Substance:
         for element, fraction in composition.items():
             if not isinstance(element, str):
                 raise TypeError("Composition elements must be strings")
-            if not isinstance(fraction, (int, float, np.number)):
+            if not isinstance(fraction, (int, float, Real)):
                 raise TypeError("Composition fractions must be numeric")
             if not (0 < fraction <= 1):
                 raise ValueError("Composition values must be in (0..1]")
@@ -86,7 +85,7 @@ class Substance:
         """Валидация параметров"""
         if not isinstance(key, str):
             raise TypeError(f"{key} must be a str")
-        if not isinstance(value, (int, float, np.number)):
+        if not isinstance(value, (int, float, Real)):
             raise TypeError(f"Parameter {key}={value} must be numeric")
         return value
 
