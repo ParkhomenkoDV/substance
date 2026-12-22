@@ -131,7 +131,7 @@ func (hc *hardnessConverter) Convert(fromScale Scale, value float64) map[Scale]f
 var embeddedHardnessJSON []byte
 
 var (
-	data      []hardness
+	data      = make([]hardness, 0, 400)
 	converter *hardnessConverter
 )
 
