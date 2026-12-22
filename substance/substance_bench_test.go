@@ -27,8 +27,7 @@ func BenchmarkNewSubstance(b *testing.B) {
 		}
 	}
 
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		substance := Substance{
 			Name:       "Complex",
 			Parameters: params,
@@ -60,8 +59,7 @@ func BenchmarkSubstanceC(b *testing.B) {
 		break
 	}
 
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = substance.C(key)
 	}
 }
@@ -80,8 +78,7 @@ func BenchmarkSubstanceP(b *testing.B) {
 		Functions:  make(Functions),
 	}
 
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = substance.P("A")
 	}
 }
@@ -116,8 +113,7 @@ func BenchmarkSubstanceF(b *testing.B) {
 		Functions:  functions,
 	}
 
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		fn := substance.F("A")
 		_ = fn.Call(params)
 	}

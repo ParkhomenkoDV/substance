@@ -26,8 +26,9 @@ substance/
 |--- substance/  
 |    |--- substance.py
 |    |--- substance.go
-|    |--- hardness.py
-|    |--- hardness.go
+|    |--- hardness/ 
+|         |--- hardness.py
+|         |--- hardness.go
 |--- .gitignore
 |--- README.md  
 |--- requirements.txt

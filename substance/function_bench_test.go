@@ -3,8 +3,7 @@ package substance
 import "testing"
 
 func BenchmarkNewFunction(b *testing.B) {
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		f := Function{
 			Name: "bench",
 			Func: func(ps Parameters) Parameter {
@@ -30,8 +29,7 @@ func BenchmarkFunctionCall(b *testing.B) {
 		"t": 1, "p": 2, "extra": 3,
 	}
 
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		result := f.Call(ps)
 		_ = result
 	}
