@@ -89,10 +89,9 @@ class Hardness:
                 raise TypeError(f"{type(v)=} must be float")
 
     def __init__(self, **hardness: dict[str, float]):
-        Hardness.validate(**hardness)
-        converted = Hardness.convert(**hardness)
-        for k, v in converted.items():
-            setattr(self, k, v)
+        converted = Hardness.convert(**hardness)  # + валидация
+        for scale, value in converted.items():
+            setattr(self, scale, value)
 
     @property
     def values(self) -> dict[str, float]:
