@@ -2,7 +2,11 @@ package substance
 
 import (
 	"fmt"
+	"maps"
 	"math"
+	"slices"
+	"strconv"
+	"strings"
 )
 
 const (
@@ -27,21 +31,41 @@ type Substance struct {
 	Functions   `doc:"Функции"`
 }
 
-func (s *Substance) String() (str string) {
-	str += fmt.Sprintf("Name: %v\n", s.Name)
-	str += "Composition:\n"
-	for k, v := range s.Composition {
-		str += fmt.Sprintf("\t%v: %v\n", k, v)
+func (s *Substance) String() string {
+	var str strings.Builder
+	str.Grow(128)
+
+	str.WriteString("Name: ")
+	str.WriteString(s.Name)
+
+	str.WriteString("\nComposition:\n")
+	for _, name := range slices.Sorted(maps.Keys(s.Composition)) {
+		str.WriteString("\t")
+		str.WriteString(name)
+		str.WriteString(": ")
+		str.WriteString(strconv.FormatFloat(s.Composition[name], 'g', -1, 64))
+		str.WriteString("\n")
 	}
-	str += "Parameters:\n"
-	for k, v := range s.Parameters {
-		str += fmt.Sprintf("\t%v: %v\n", k, v)
+
+	str.WriteString("Parameters:\n")
+	for _, name := range slices.Sorted(maps.Keys(s.Parameters)) {
+		str.WriteString("\t")
+		str.WriteString(name)
+		str.WriteString(": ")
+		str.WriteString(strconv.FormatFloat(s.Composition[name], 'g', -1, 64))
+		str.WriteString("\n")
 	}
-	str += "Functions:\n"
-	for k, v := range s.Functions {
-		str += fmt.Sprintf("\t%v: %v\n", k, v)
+
+	str.WriteString("Functions:\n")
+	for _, name := range slices.Sorted(maps.Keys(s.Functions)) {
+		str.WriteString("\t")
+		str.WriteString(name)
+		str.WriteString(": ")
+		str.WriteString(s.Functions[name].String())
+		str.WriteString("\n")
 	}
-	return str
+
+	return str.String()
 }
 
 func (s *Substance) Eq(other Substance, eps float64) bool {
@@ -53,7 +77,7 @@ func (s *Substance) Eq(other Substance, eps float64) bool {
 		if !ok {
 			return false
 		}
-		if math.Abs(v-value) > eps*value {
+		if math.Abs(v-value) > math.Abs(eps*value) {
 			return false
 		}
 	}

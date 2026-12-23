@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from collections.abc import Callable
 from copy import deepcopy
 from math import nan
@@ -128,11 +130,11 @@ class Substance:
         return new_obj
 
     def eq(self, other, eps: float) -> bool:
-        if len(self.Parameters) != len(other.Parameters):
+        if len(self.parameters) != len(other.parameters):
             return False
 
-        for parameter, value in self.Parameters.items():
-            v = other.Parameters.get(parameter)
+        for parameter, value in self.parameters.items():
+            v = other.parameters.get(parameter)
             if v is None:
                 return False
             if abs(v - value) > eps * value:

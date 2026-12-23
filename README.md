@@ -43,25 +43,35 @@ substance/
 ------------------------------------------------------------------ benchmark: 7 tests ------------------------------------------------------------------
 Name (time in us)                          Mean                Min                Max            StdDev             Median            Rounds    Outliers
 --------------------------------------------------------------------------------------------------------------------------------------------------------
-test_hardness_init                      21.0301 (550.27)   18.7501 (562.41)   70.5421 (220.36)   1.8942 (585.61)   21.2090 (555.69)     7913     748;284
-test_substance_deepcopy                  2.4054 (62.94)     2.0419 (61.25)    78.4580 (245.09)   0.4712 (145.67)    2.3750 (62.23)    104351  1463;15376
-test_substance_getattr[composition]      0.0384 (1.01)      0.0336 (1.01)      0.9929 (3.10)     0.0055 (1.69)      0.0383 (1.00)     198373  3982;21168
-test_substance_getattr[functions]        0.0384 (1.00)      0.0335 (1.01)      0.3201 (1.0)      0.0036 (1.13)      0.0383 (1.00)     198337  8367;14654
-test_substance_getattr[name]             0.0384 (1.01)      0.0333 (1.0)       0.4204 (1.31)     0.0032 (1.0)       0.0383 (1.00)     193537 11499;14278
-test_substance_getattr[parameters]       0.0382 (1.0)       0.0335 (1.01)      0.4936 (1.54)     0.0033 (1.03)      0.0382 (1.0)      198332 11191;34759
-test_substance_init                      1.4490 (37.91)     1.2079 (36.23)    42.0830 (131.46)   0.3968 (122.67)    1.4170 (37.13)     92311  1234;20412
+test_hardness_init                      21.2183 (556.93)   19.4170 (580.23)   32.3750 (84.30)    1.3526 (537.68)   21.6670 (574.23)     2508      776;49
+test_substance_deepcopy                  2.4506 (64.32)     2.0830 (62.24)    56.5840 (147.34)   0.4594 (182.63)    2.4580 (65.14)     71644  2077;16225
+test_substance_getattr[composition]      0.0382 (1.00)      0.0335 (1.0)       0.5420 (1.41)     0.0034 (1.33)      0.0381 (1.01)     198373  8669;18424
+test_substance_getattr[functions]        0.0381 (1.0)       0.0335 (1.0)       0.4580 (1.19)     0.0028 (1.12)      0.0377 (1.0)      193535  9594;17382
+test_substance_getattr[name]             0.0382 (1.00)      0.0335 (1.00)      0.3840 (1.0)      0.0025 (1.0)       0.0379 (1.00)     198373 10860;22031
+test_substance_getattr[parameters]       0.0381 (1.00)      0.0336 (1.00)      0.3889 (1.01)     0.0026 (1.03)      0.0379 (1.00)     198337 10143;13307
+test_substance_init                      1.3463 (35.34)     1.1250 (33.62)    40.8340 (106.33)   0.3014 (119.81)    1.3340 (35.35)    102564   2765;5171
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 ```
 
 ## Go
 ```
-go test ./... -bench=. -benchmem -benchtime=1s -count=1
 goos: darwin
 goarch: arm64
 pkg: github.com/ParkhomenkoDV/substance/substance
 cpu: Apple M4
-BenchmarkNewSubstance-10        1000000000               0.2374 ns/op          0 B/op          0 allocs/op
-BenchmarkSubstanceC-10          231635413                5.178 ns/op           0 B/op          0 allocs/op
-BenchmarkSubstanceP-10          229362783                5.177 ns/op           0 B/op          0 allocs/op
-BenchmarkSubstanceF-10          33703959                36.01 ns/op            0 B/op          0 allocs/op
+BenchmarkNewFunction-10         654616272                1.716 ns/op           0 B/op          0 allocs/op
+BenchmarkFunctionCall-10        25568181                45.98 ns/op            0 B/op          0 allocs/op
+BenchmarkNewSubstance-10        661976134                1.844 ns/op           0 B/op          0 allocs/op
+BenchmarkSubstanceC-10          235323417                5.098 ns/op           0 B/op          0 allocs/op
+BenchmarkSubstanceP-10          232554758                5.136 ns/op           0 B/op          0 allocs/op
+BenchmarkSubstanceF-10          14697319                82.52 ns/op            0 B/op          0 allocs/op
+BenchmarkSubstanceString-10      1601332               747.8 ns/op          1056 B/op         30 allocs/op
+```
+```
+goos: darwin
+goarch: arm64
+pkg: github.com/ParkhomenkoDV/substance/substance/hardness
+cpu: Apple M4
+BenchmarkHardness-10             5585275               214.8 ns/op           256 B/op          2 allocs/op
+BenchmarkUnmarshalTable-10          2990            393208 ns/op           65792 B/op          8 allocs/op
 ```

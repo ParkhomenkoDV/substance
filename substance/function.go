@@ -2,7 +2,10 @@ package substance
 
 import (
 	"fmt"
+	"maps"
 	"math"
+	"slices"
+	"strings"
 )
 
 const errArgNotFound = "Function '%s': Arg '%s' not found"
@@ -34,27 +37,67 @@ func (f Function) Call(ps Parameters) Parameter {
 	return f.Func(ps)
 }
 
-// Непрерывна?
-func (f *Function) IsContinuity(point Parameters, eps, tol float64) bool {
-	f0 := f.Call(point)
-	leftPoint, rightPoint := make(Parameters, len(point)), make(Parameters, len(point))
-	for k, v := range point {
-		leftPoint[k] = v - eps
-		rightPoint[k] = v + eps
+func (f Function) String() string {
+	var str strings.Builder
+	str.WriteString(f.Name)
+	str.WriteString("(")
+	for i, arg := range slices.Sorted(maps.Keys(f.Args)) {
+		if i > 0 {
+			str.WriteString(", ")
+		}
+		str.WriteString(arg)
 	}
-	left, right := f.Call(leftPoint), f.Call(rightPoint)
-	return math.Abs(left-f0) <= tol && math.Abs(right-f0) <= tol
+	str.WriteString(")")
+	return str.String()
+}
+
+// Непрерывна?
+// Шаг eps по каждому параметру не должен менять функцию больше чем на tol.
+func (f *Function) IsContinuity(point Parameters, eps, tol float64) bool {
+	if eps <= 0 {
+		return false
+	}
+
+	base := f.Call(point)
+
+	step := maps.Clone(point)
+	for name, value := range point {
+		step[name] = value - eps
+		lower := f.Call(step)
+		step[name] = value + eps
+		upper := f.Call(step)
+		step[name] = value
+
+		if math.Abs(lower-base) > tol || math.Abs(upper-base) > tol {
+			return false
+		}
+	}
+
+	return true
 }
 
 // Дифференцируема?
+// Левая и правая первые разности по каждому параметру совпадают с точностью tol.
+// Расхождение означает излом.
 func (f *Function) IsDifferentiable(point Parameters, eps, tol float64) bool {
-	leftPoint, rightPoint := make(Parameters, len(point)), make(Parameters, len(point))
-	for k, v := range point {
-		leftPoint[k] = v - eps
-		rightPoint[k] = v + eps
+	if eps <= 0 {
+		return false
 	}
-	left := (f.Call(point) - f.Call(leftPoint)) / eps
-	right := (f.Call(rightPoint) - f.Call(point)) / eps
 
-	return math.Abs(left-right) < tol
+	base := f.Call(point)
+
+	step := maps.Clone(point)
+	for name, value := range point {
+		step[name] = value - eps
+		left := (base - f.Call(step)) / eps
+		step[name] = value + eps
+		right := (f.Call(step) - base) / eps
+		step[name] = value
+
+		if math.Abs(left-right) > tol {
+			return false
+		}
+	}
+
+	return true
 }

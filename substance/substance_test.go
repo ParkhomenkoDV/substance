@@ -417,3 +417,51 @@ func TestSubstanceEmpty(t *testing.T) {
 		substance.F("anything")
 	})
 }
+
+func TestSubstanceEq(t *testing.T) {
+	tests := []struct {
+		name        string
+		left, right Parameters
+		eps         float64
+		equal       bool
+	}{
+		{
+			name:  "одинаковые параметры",
+			left:  Parameters{"t": 300, "p": 101325},
+			right: Parameters{"t": 300, "p": 101325},
+			eps:   0.02,
+			equal: true,
+		},
+		{
+			name:  "в пределах погрешности",
+			left:  Parameters{"t": 300},
+			right: Parameters{"t": 303},
+			eps:   0.02,
+			equal: true,
+		},
+		{
+			name:  "сверх погрешности",
+			left:  Parameters{"t": 300},
+			right: Parameters{"t": 310},
+			eps:   0.02,
+			equal: false,
+		},
+		{
+			name:  "отрицатедльные параметры",
+			left:  Parameters{"t": -300},
+			right: Parameters{"t": -303},
+			eps:   0.02,
+			equal: true,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			left := Substance{Name: "left", Parameters: test.left}
+			right := Substance{Name: "right", Parameters: test.right}
+			if got := left.Eq(right, test.eps); got != test.equal {
+				t.Errorf("Eq(%v, %v, %v) = %v, want %v", test.left, test.right, test.eps, got, test.equal)
+			}
+		})
+	}
+}
